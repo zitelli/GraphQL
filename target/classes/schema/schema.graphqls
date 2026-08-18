@@ -1,0 +1,101 @@
+# Enum of all possible categories
+enum Category {
+    ROMANCE
+    ADVENTURE
+    FICTION
+    DRAMA
+    COMEDY
+    SUSPENSE
+    HORROR
+    ACTION
+    THRILLER
+    DOCUMENTARY
+    # Add more as needed
+}
+
+type Movie {
+    id: ID!
+    title: String!
+    runtime: Int!        # in minutes
+    viewRanking: Float!  # e.g., 8.7
+    category: Category!
+}
+
+# Input types for mutations
+input MovieInput {
+    title: String!
+    runtime: Int!
+    viewRanking: Float!
+    category: Category!
+}
+
+input MovieUpdateInput {
+    title: String
+    runtime: Int
+    viewRanking: Float
+    category: Category
+}
+
+type Query {
+    # Get all movies
+    movies: [Movie!]!
+    # Get a single movie by ID
+    movie(id: ID!): Movie
+    # Get movies by category
+    moviesByCategory(category: Category!): [Movie!]!
+    # Get all available category enum values
+    categories: [Category!]!
+}
+
+type Mutation {
+    # Create a new movie
+    createMovie(input: MovieInput!): Movie!
+    # Update an existing movie (all fields optional except id)
+    updateMovie(id: ID!, input: MovieUpdateInput!): Movie!
+    # Delete a movie by ID
+    deleteMovie(id: ID!): Boolean!
+}
+
+enum ClientStatus {
+    ACTIVE
+    SUSPENDED
+    CANCELLED
+}
+
+type Client {
+    id: ID!
+    name: String!
+    address: String!
+    ip: String!
+    status: ClientStatus!
+    moviesWatched: [Movie!]!   # linked to Movie type
+}
+
+input ClientInput {
+    name: String!
+    address: String!
+    ip: String!
+    status: ClientStatus!
+    movieIds: [ID!]            # optional, to pre‑associate movies
+}
+
+input ClientUpdateInput {
+    name: String
+    address: String
+    ip: String
+    status: ClientStatus
+    movieIds: [ID!]            # replaces the whole list
+}
+
+extend type Query {
+    clients: [Client!]!
+    client(id: ID!): Client
+    clientsByStatus(status: ClientStatus!): [Client!]!
+    clientsByMovieTitle(title: String!): [Client!]!
+}
+
+extend type Mutation {
+    createClient(input: ClientInput!): Client!
+    updateClient(id: ID!, input: ClientUpdateInput!): Client!
+    deleteClient(id: ID!): Boolean!
+}

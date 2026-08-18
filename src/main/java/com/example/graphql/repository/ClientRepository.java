@@ -1,0 +1,18 @@
+package com.example.graphql.repository;
+
+import com.example.graphql.model.Client;
+import com.example.graphql.model.ClientStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface ClientRepository extends JpaRepository<Client, Long> {
+    List<Client> findByStatus(ClientStatus status);
+    
+    @Query("SELECT c FROM Client c JOIN c.moviesWatched m WHERE m.title = :title")
+    List<Client> findByMovieTitle(@Param("title") String title);
+}
